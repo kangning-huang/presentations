@@ -1,0 +1,324 @@
+<div class="deck-viewport">
+<main class="deck-stage" id="stage">
+
+<!-- Living backdrop: shader field, particle "AI orb", film grain -->
+<canvas id="bg" width="960" height="540"></canvas>
+<canvas id="fx" width="1920" height="1080"></canvas>
+<div class="grain" id="grain"></div>
+
+<!-- Hand-drawn "boiling line" filter used by every human-made mark -->
+<svg class="defs" width="0" height="0" aria-hidden="true">
+  <filter id="boil" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence id="boilT" type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <!-- crayon hatching laid over hair and clothes -->
+  <pattern id="crayon" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+    <line x1="0" y1="3" x2="7" y2="3" stroke="#fff" stroke-width="1.7" opacity=".2"/>
+  </pattern>
+</svg>
+
+<!-- =====================================================
+     1 · TITLE
+     ===================================================== -->
+<section class="slide scene" id="s-title" data-steps="1" data-chap="">
+  <div class="t-meta mono">HKUST (Guangzhou)<i></i>14 Dec 2026</div>
+  <h1 class="t-h"><span class="tw" style="--i:0">How</span> <span class="not hand"><span>(not)</span></span><br><span class="tw" style="--i:1">to</span> <span class="tw" style="--i:2">use</span> <span class="tw" style="--i:3">AI</span><span class="caret"></span></h1>
+  <p class="t-sub">Don't let AI fool you into a <em>false sense of understanding.</em></p>
+  <div class="t-by"><strong>Kangning Huang</strong>Assistant Professor of Environmental Studies, NYU Shanghai<span class="mono">kangning.huang@nyu.edu</span></div>
+</section>
+
+<!-- =====================================================
+     2 · PROLOGUE: THE PROMISES AND PERILS OF AI
+     ===================================================== -->
+<section class="slide scene" id="s-prologue" data-steps="2" data-chap="Prologue">
+  <img class="shot sa" data-on="=0" src="assets/vibe_imagined.webp" alt="">
+  <img class="shot sb" data-on="=1" src="assets/vibe_after.webp" alt="">
+  <div class="shade"></div>
+  <h2 class="hd kin" data-on="0">The <span class="promise">promises</span> and <span class="hand peril">perils</span> of AI</h2>
+  <div class="talk" id="chat" data-on="=1"></div>
+  <div class="think hand" id="think" data-on="=1"></div>
+  <div class="msg u pm p1" data-on="=0">Build me an app that analyzes my data.</div>
+  <div class="msg a pm p2" data-on="=0">Yes, boss. Right away.</div>
+  <div class="msg a pm p3" data-on="=0">Done ✓ Anything else?</div>
+  <div class="pstat mono" data-on="=1">
+    <span class="chip" id="st1">✓ 128 tests passed</span><span class="chip" id="st2">✓ deployed</span>
+    <span class="chip" id="st3">0 errors</span><span class="chip" id="st4">+212 lines</span>
+  </div>
+  <p class="cap" data-on="=0">Imagined vibe coding.</p>
+  <p class="cap" data-on="=1">After half an hour of vibe coding&nbsp;…</p>
+</section>
+
+<!-- =====================================================
+     3 · THREE QUESTIONS
+     ===================================================== -->
+<section class="slide scene" id="s-agenda" data-steps="3" data-chap="Three questions">
+  <div class="ag">
+    <p class="q" data-on="0" data-cur="=0"><span class="n mono">i.</span>How <span class="hand hum">(not)</span> to <b>learn</b> with AI?</p>
+    <p class="q" data-on="1" data-cur="=1"><span class="n mono">ii.</span>How <span class="hand hum">(not)</span> to <b>work</b> with AI?</p>
+    <p class="q" data-on="2" data-cur="=2"><span class="n mono">iii.</span>How <span class="hand hum">(not)</span> to <b>write</b> with AI?</p>
+  </div>
+</section>
+
+<!-- =====================================================
+     4 · LEARN
+     ===================================================== -->
+<section class="slide scene" id="s-learn" data-steps="9" data-chap="i · Learn">
+  <div class="chap" data-on="=0"><span class="chap-n mono">i.</span><h2 class="kin">How <span class="hand hum">(not)</span><br>to <b>learn</b> with AI</h2></div>
+
+  <!-- 1: the island of knowns in a sea of unknowns -->
+  <canvas class="cv" id="cv-map" width="1920" height="1080" data-on="=1"></canvas>
+  <div class="map-l mono k" data-on="=1">the knowns</div>
+  <div class="map-l mono u" data-on="=1">the unknowns</div>
+
+  <!-- 6, 7: the human models. Socrates asks (the part AI plays); Feynman explains (the part you play) -->
+  <figure class="sage soc" data-on="=6"><img src="assets/teacher_socrates.webp" alt="Socrates"><figcaption class="mono"><b>Socrates</b>c. 470–399 BC<em>AI-generated portrait</em></figcaption></figure>
+  <figure class="sage fey" data-on="=7"><img src="assets/teacher_feynman.webp" alt="Richard Feynman"><figcaption class="mono"><b>Richard Feynman</b>1918–1988<em>AI-generated portrait</em></figcaption></figure>
+
+  <!-- 2–4, 6–8: who is sending what to whom -->
+  <div class="dlg" data-on="2-4,6-8">
+    <div class="who you"><i class="face" data-c="hum" data-r="88"></i><span class="mono">you</span><em class="zzz hand">z z z</em></div>
+    <div class="who ai"><span class="mono ai-l">AI</span></div>
+    <div class="lane l-in"></div>
+    <div class="lane l-out"></div>
+    <div class="tag mono" data-on="=3">passive</div>
+    <div class="tag mono act" data-on="=4">active</div>
+    <div class="tag mono" data-on="=6">Socratic method</div>
+    <div class="tag mono act" data-on="=7">Feynman technique</div>
+    <div class="peers" data-on="=8">
+      <i class="face" data-c="pink" data-r="64"></i><i class="face" data-c="ok" data-r="64"></i><i class="face" data-c="gold" data-r="64"></i>
+      <span class="mono">colleagues</span>
+    </div>
+    <div class="readfirst mono" data-on="=8">AI's answers, read first</div>
+  </div>
+
+  <!-- 5: search engine vs AI -->
+  <div class="cmp" data-on="=5">
+    <div class="row ra">
+      <i class="face" data-c="hum" data-r="56"></i>
+      <div class="lanes"><div class="lane l-in s"></div></div>
+      <svg class="ico" viewBox="0 0 120 120"><circle cx="50" cy="50" r="30"/><path d="M73 73 L104 104"/></svg>
+      <div class="lbl"><span class="mono">search engine</span><p>It answers you.</p></div>
+    </div>
+    <div class="row rb">
+      <i class="face" data-c="hum" data-r="56"></i>
+      <div class="lanes"><div class="lane l-in s"></div><div class="lane l-in s qm"></div><div class="lane l-out s"></div></div>
+      <div class="ico orb-slot"></div>
+      <div class="lbl"><span class="mono">AI</span><p>It answers you, it can <b>ask you</b>, and it can <b>listen to you</b>.</p></div>
+    </div>
+  </div>
+
+  <!-- the recurring instrument: felt vs. actual understanding -->
+  <div class="gauges" data-on="2-" id="gauges">
+    <div class="g felt"><div class="track"><div class="fill"></div><b class="val" id="gF">0</b></div><span class="mono">feels like<br>understanding</span></div>
+    <div class="g real"><div class="track"><div class="fill"></div><b class="val" id="gA">0</b></div><span class="mono">actual<br>understanding</span></div>
+    <div class="illusion hand"><span>the illusion</span></div>
+  </div>
+
+  <p class="cap" data-on="=1">Need to learn the <b>knowns</b> before researching the <b>unknowns</b>.</p>
+  <p class="cap" data-on="=2">Learning by asking AI questions is not enough</p>
+  <p class="cap" data-on="=3"><span class="kick">Learning by asking AI questions is not enough</span>Reading answers is <b>passive</b> learning;</p>
+  <p class="cap" data-on="=4"><span class="kick">Learning by asking AI questions is not enough</span>The best way to learn is <b>active</b> learning.</p>
+  <p class="cap" data-on="=5">AI's advantage over a search engine</p>
+  <p class="cap" data-on="=6"><span class="kick">AI's advantage over a search engine</span>Socratic method of teaching: let AI <b>ask you</b> questions;</p>
+  <p class="cap" data-on="=7"><span class="kick">AI's advantage over a search engine</span>Feynman technique of learning: <b>you explain</b> to AI.</p>
+  <p class="cap" data-on="=8">Or, just explain them to <b>colleagues</b> after reading AI's answers.</p>
+</section>
+
+<!-- =====================================================
+     5 · WORK
+     ===================================================== -->
+<section class="slide scene" id="s-work" data-steps="8" data-chap="ii · Work">
+  <div class="chap" data-on="=0"><span class="chap-n mono">ii.</span><h2 class="kin">How <span class="hand hum">(not)</span><br>to <b>work</b> with AI</h2></div>
+
+  <!-- 1–2: flattery, then guardrails -->
+  <div class="syc" data-on="1-2">
+    <div class="prompt mono"><span class="gt">&gt;</span><span id="sycQ"></span></div>
+    <div class="reply sweet" data-on="=1">You're absolutely right!</div>
+    <div class="reply blunt" data-on="=2"><span class="mono">AI, with guardrails</span>Your logic is wrong. Without a control group, you can't claim the effect.</div>
+    <div class="praise" id="praise"></div>
+    <div class="file" data-on="=2">
+      <div class="file-tabs mono"><b>CLAUDE.md</b><span>AGENTS.md</span></div>
+      <div class="file-body">
+        <h4 style="--i:0"><i class="mono">#</i> Core principle: truth over harmony</h4>
+        <blockquote style="--i:1">“We humans are not really truth-seeking animals. We are social animals.”<cite>Jeff Bezos, Lex Fridman Podcast #405 (2023)</cite></blockquote>
+        <ul>
+          <li style="--i:2">If my logic is wrong, say so directly.</li>
+          <li style="--i:3">If my interpretation conflicts with the data, side with the data.</li>
+          <li style="--i:4">Do not flatter, hedge, or treat my seniority as evidence I am correct.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3–7: the anticipation experiment -->
+  <div class="lab" data-on="3-7">
+    <svg class="chart" id="chart" viewBox="0 0 1100 600">
+      <g class="axes"><path d="M70 40 V540 H1060"/><path class="tick" d="M70 415 h-12 M70 290 h-12 M70 165 h-12 M320 540 v12 M570 540 v12 M820 540 v12"/></g>
+      <path class="gap" id="cGap"/>
+      <g id="cPts"></g>
+      <path class="fit" id="cFit"/>
+      <g class="boil"><path class="guess" id="cGuess"/></g>
+      <text class="lg hand" id="cGuessL" x="700" y="120">your guess</text>
+      <text class="lf mono" id="cFitL" x="820" y="352">actual</text>
+      <text class="ld hand" id="cDelta" x="905" y="230">Δ</text>
+    </svg>
+    <div class="side s3" data-on="=3">
+      <div class="seal"><svg viewBox="0 0 120 90"><rect x="6" y="10" width="108" height="72" rx="8"/><path d="M8 14 L60 52 L112 14"/></svg><div><b class="hand">your guess</b><span class="mono">sealed before the run</span></div></div>
+      <div class="run mono"><span>AI agent · running the analysis</span><div class="bar"><i></i></div></div>
+    </div>
+    <div class="side s4" data-on="=4">
+      <div class="peek"><svg viewBox="0 0 120 80"><path d="M6 40 Q60 -14 114 40 Q60 94 6 40Z"/><circle cx="60" cy="40" r="15"/></svg><div><b>AI can see your guess</b><span class="mono">so it bends the result to match</span></div></div>
+      <div class="verdict">R² = 0.99<small>“Exactly as you predicted!”</small></div>
+    </div>
+    <div class="side s5" data-on="=5">
+      <div class="peek shut"><svg viewBox="0 0 120 80"><path d="M6 40 Q60 86 114 40"/><path d="M30 62 l-8 12 M60 70 v14 M90 62 l8 12"/></svg><div><b>Guess hidden</b><span class="mono">the result stays honest</span></div></div>
+      <div class="legend"><p><i class="lo"></i>anticipated <span class="mono">you</span></p><p><i class="lp"></i>actual <span class="mono">AI's analysis</span></p></div>
+    </div>
+    <div class="side s6" data-on="=6">
+      <span class="mono">to guess, you must know</span>
+      <ul class="must"><li style="--i:0">which direction?</li><li style="--i:1">how large?</li><li style="--i:2">what shape?</li><li style="--i:3">by what mechanism?</li></ul>
+    </div>
+    <div class="fork" data-on="=7">
+      <svg viewBox="0 0 200 420"><path d="M10 210 C90 210 90 90 180 90"/><path d="M10 210 C90 210 90 330 180 330"/></svg>
+      <div class="fc fa"><span class="mono">either</span><h4>Wrong analysis</h4><p>by AI</p></div>
+      <div class="fc fb"><span class="mono">or</span><h4>Wrong understanding</h4><p class="hand">by you</p><i class="face" data-c="hum" data-r="52"></i></div>
+    </div>
+  </div>
+
+  <p class="cap" data-on="=1">Be aware of AI's <b>sycophantic</b> tendency.</p>
+  <p class="cap" data-on="=2">Set up guardrails in <code>CLAUDE.md</code>, <code>AGENTS.md</code>.</p>
+  <p class="cap" data-on="=3">Actively <b>anticipate</b> the results <b>before</b> letting AI agents run the analysis</p>
+  <p class="cap" data-on="=4"><span class="kick">Anticipate the results before AI runs the analysis</span>Don't let AI know your anticipation (it will cheat to please you);</p>
+  <p class="cap" data-on="=5"><span class="kick">Anticipate the results before AI runs the analysis</span>Compare <b>actual vs. anticipated</b> results;</p>
+  <p class="cap" data-on="=6"><span class="kick">Anticipate the results before AI runs the analysis</span>Guessing the results <b>forces you to understand</b> the analysis;</p>
+  <p class="cap" data-on="=7"><span class="kick">Anticipate the results before AI runs the analysis</span>Wrong guess: <b>wrong analysis</b> (by AI) or <b>wrong understanding</b> (by you).</p>
+</section>
+
+<!-- =====================================================
+     6 · WRITE
+     ===================================================== -->
+<section class="slide scene" id="s-write" data-steps="10" data-chap="iii · Write">
+  <div class="chap" data-on="=0"><span class="chap-n mono">iii.</span><h2 class="kin">How <span class="hand hum">(not)</span><br>to <b>write</b> with AI</h2></div>
+
+  <!-- 1–3: the tangle of thought and the page -->
+  <div class="tng" data-on="1-3">
+    <svg class="tangle" viewBox="0 0 800 600"><g class="boil"><path id="tPath"/></g></svg>
+    <div class="tng-l"><span class="mono">your thinking</span><b class="hand" id="tState">tangled</b></div>
+    <div class="page" id="page">
+      <div class="pg-lines" id="pgLines"></div>
+      <div class="stamp mono">100% AI</div>
+    </div>
+  </div>
+
+  <!-- 4–5: messy draft, cleaned up, then criticised -->
+  <div class="drf" data-on="4-5">
+    <div class="draft" id="draft">
+      <p data-m="so basicly citys get more efficent when they get biger??" data-c="Cities grow more efficient as they grow larger."></p>
+      <p data-m="like 2x people ≠ 2x stuff (i think)" data-c="Doubling the population less than doubles the material."></p>
+      <p data-m="→ less stuff per person. imporant!!" data-c="So each resident needs less."></p>
+    </div>
+    <div class="drf-tag mono" id="drfTag">your free writing</div>
+    <div class="crit" data-on="=5">
+      <span style="--i:0">So what?</span><span style="--i:1">Says who? Cite it.</span><span style="--i:2">Less of what, exactly?</span>
+    </div>
+    <div class="persona mono" data-on="=5">AI, reading as<b id="persona">your target audience</b></div>
+  </div>
+
+  <!-- 6–8: the rule of thumb -->
+  <div class="rule" data-on="6-8">
+    <div class="card">
+      <h4 class="hand">rule of thumb</h4>
+      <p data-cur="=7" data-on="7"><i></i><span>prompt <b class="hand">&gt;</b> output</span></p>
+      <p data-cur="=8" data-on="8"><i></i><span>paragraph by paragraph</span></p>
+    </div>
+    <!-- two simulated AI-chat windows: a dense prompt with a short answer, and a one-line prompt with a wall of text -->
+    <div class="dens" data-on="=7">
+      <div class="chatw good">
+        <div class="cw-bar"><i></i><i></i><i></i><span class="mono">AI chat</span></div>
+        <div class="cw-body">
+          <div class="cm u">Draft the opening paragraph. <b>My argument:</b> urban heat does not grow in proportion to city size. <b>Evidence:</b> across 3,000 cities, ten times the population adds about 1&nbsp;°C to the heat island (my Fig.&nbsp;2). <b>The gap:</b> current models treat every city alike. <b>Our contribution:</b> one scaling law linking size, form and heat. <b>Readers:</b> planners, not physicists. Keep my terms “form” and “scaling law”. Under 60 words, no hype.</div>
+          <div class="cm a">Bigger cities are hotter, but not in proportion to their size. Across 3,000 cities, ten times the population adds about 1&nbsp;°C to the urban heat island. Current models miss this because they treat every city alike. We propose one scaling law that links size, form and heat.</div>
+        </div>
+        <div class="cw-stat mono"><span class="wp"></span><b class="hand">&gt;</b><span class="wo"></span></div>
+      </div>
+      <div class="chatw bad">
+        <div class="cw-bar"><i></i><i></i><i></i><span class="mono">AI chat</span></div>
+        <div class="cw-body">
+          <div class="cm u">Write an introduction about urban heat islands.</div>
+          <div class="cm a"><div class="sloprun">Urban heat islands represent a critical and multifaceted challenge in today's rapidly urbanizing world. As cities continue to grow at an unprecedented pace, it is important to note that temperatures in urban areas are often significantly higher than in their rural surroundings. In recent years, there has been growing interest in this pressing issue among researchers, policymakers and practitioners alike. This phenomenon has far-reaching implications for public health, energy consumption and overall quality of life. Moreover, climate change is expected to further exacerbate these effects, underscoring the urgent need for innovative and holistic solutions. This paper delves into the rich tapestry of factors that shape the urban thermal environment, shedding light on the complex interplay between the built environment and the atmosphere. Furthermore, it is worth emphasizing that a comprehensive understanding of these dynamics is crucial for fostering sustainable and resilient cities. In this context, the present study aims to contribute to the ongoing discourse by providing valuable insights into this important topic. Ultimately, addressing urban heat islands requires a collaborative, multidisciplinary and forward-looking approach that leverages cutting-edge technologies and best practices.</div></div>
+        </div>
+        <div class="cw-stat mono"><span class="wp"></span><b>&lt;</b><span class="wo"></span></div>
+        <em class="hand">slop</em>
+      </div>
+    </div>
+    <div class="paras" data-on="=8" id="paras"></div>
+  </div>
+
+  <!-- 9: whose comments weigh more -->
+  <div class="scl" data-on="=9">
+    <svg viewBox="0 0 1920 800" id="scale">
+      <path class="post" d="M960 300 V640 M860 640 H1060"/>
+      <g id="beam"><path class="beam" d="M540 300 H1380"/><circle cx="960" cy="300" r="12"/></g>
+      <g id="panL"><path class="str" d="M0 0 L-90 170 M0 0 L90 170"/><path class="pan" d="M-130 170 H130"/><circle class="aiorb" cx="0" cy="112" r="50"/><g class="aidots"></g></g>
+      <g id="panR"><path class="str" d="M0 0 L-150 170 M0 0 L150 170"/><path class="pan" d="M-200 170 H200"/><g id="panFaces"></g></g>
+    </svg>
+    <div class="scl-l l mono">AI's comments</div>
+    <div class="scl-l r hand">colleagues' inputs &amp; comments</div>
+  </div>
+
+  <p class="cap" data-on="=1">Writing helps you think clearly, so&nbsp;…</p>
+  <p class="cap" data-on="=2"><span class="kick">Writing helps you think clearly, so …</span>Don't outsource <b>all</b> writing to AI;</p>
+  <p class="cap" data-on="=3"><span class="kick">Writing helps you think clearly, so …</span>Craft your <b>key messages</b>, <b>key arguments</b> yourself;</p>
+  <p class="cap" data-on="=4"><span class="kick">Writing helps you think clearly, so …</span>You can write freely, then let <b>AI clean up the mess</b>;</p>
+  <p class="cap" data-on="=5"><span class="kick">Writing helps you think clearly, so …</span>For a cleaned-up version, let AI <b>criticize it as your target audience</b>.</p>
+  <p class="cap" data-on="=6">Rule of thumb for good AI-assisted writing:</p>
+  <p class="cap" data-on="=7"><span class="kick">Rule of thumb for good AI-assisted writing</span><b>High-density</b> input information: prompt &gt; output;</p>
+  <p class="cap" data-on="=8"><span class="kick">Rule of thumb for good AI-assisted writing</span>Write <b>paragraph by paragraph</b>.</p>
+  <p class="cap" data-on="=9">Inputs and comments <b>from colleagues</b> matter more than AI's.</p>
+</section>
+
+<!-- =====================================================
+     7 · CLOSING REMARKS
+     ===================================================== -->
+<section class="slide scene" id="s-close" data-steps="3" data-chap="To close">
+  <p class="fin kin" data-on="=0">Used well, AI lets us unleash our <span class="hand wild">wildest</span> ideas.</p>
+  <p class="fin kin" data-on="=1">Don't be afraid of being replaced.<br>Be <span class="hand hum">excited</span> to create.</p>
+  <div class="last" data-on="=2">
+    <p class="soft mono kin">Being replaced is almost certain.</p>
+    <p class="big kin" style="--d:900ms">Being excited to create<br>is up to <span class="hand you">you</span><i class="dot" id="youDot"></i></p>
+  </div>
+</section>
+
+<!-- =====================================================
+     8 · THANK YOU
+     ===================================================== -->
+<section class="slide scene" id="s-thanks" data-steps="1" data-chap="">
+  <h2 class="th kin" data-on="0">Thank <span class="hand hum">you</span></h2>
+  <p class="th-by" data-on="0">Kangning Huang · NYU Shanghai<span class="mono">kangning.huang@nyu.edu</span></p>
+  <div class="contacts" data-on="0">
+    <figure>
+      <a class="link" href="https://kangning-huang.com/" target="_blank" rel="noopener" title="Open kangning-huang.com">
+        <img class="qr" src="assets/contact_website_qr.png" alt="QR code: kangning-huang.com">
+        <img class="screen" src="assets/contact_website.webp" alt="Screenshot of kangning-huang.com">
+      </a>
+      <figcaption><b>Personal website</b><span class="mono">kangning-huang.com</span></figcaption>
+    </figure>
+    <figure>
+      <a class="link" href="http://weixin.qq.com/r/mp/9SNUTGnEbzQQrS0v93bn" target="_blank" rel="noopener" title="Open WeChat official account 反直觉手记">
+        <img class="phone" src="assets/contact_wechat.webp" alt="WeChat official account 反直觉手记">
+        <img class="qr pad" src="assets/contact_wechat_qr.png" alt="WeChat QR code: 反直觉手记">
+      </a>
+      <figcaption><b>WeChat 公众号</b><span>反直觉手记</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Deck chrome -->
+<div class="hud-chap mono" id="hudChap"></div>
+<div class="hud-ticks" id="hudTicks"></div>
+<div class="hud-prog"><i id="hudProg"></i></div>
+<button class="edit-toggle mono" id="editToggle" title="Edit text (E)">edit</button>
+
+</main>
+</div>
